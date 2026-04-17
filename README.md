@@ -54,22 +54,6 @@ The system is split into three layers:
 4. Smart routing penalizes congested nodes and suggests lower-wait alternatives.
 5. The frontend refreshes every few seconds to show live crowd status, alerts, and path comparisons.
 
-## Screenshots
-
-Add screenshots here after deployment or demo capture.
-
-### Dashboard
-
-![Dashboard Screenshot](./screenshots/dashboard.png)
-
-### Stadium Map
-
-![Map Screenshot](./screenshots/map.png)
-
-### Route Comparison
-
-![Route Comparison Screenshot](./screenshots/routes.png)
-
 ## Installation Guide
 
 ### Backend Setup
@@ -106,35 +90,6 @@ Recommended local URLs:
 - Backend docs: `http://localhost:8000/docs`
 - Frontend: `http://localhost:5173`
 
-## Deployment Instructions
-
-### Google Cloud Run for Backend
-
-1. Build the backend container from the backend folder.
-2. Push the image to Artifact Registry or Docker Hub.
-3. Deploy to Cloud Run with the container port set to `8080`.
-4. Ensure the app starts with Uvicorn and listens on the `PORT` environment variable.
-
-Example Cloud Run command:
-
-```bash
-gcloud run deploy smartstadium-backend \
-  --image gcr.io/PROJECT_ID/smartstadium-backend \
-  --platform managed \
-  --region REGION \
-  --allow-unauthenticated \
-  --port 8080
-```
-
-### Vercel / Netlify for Frontend
-
-1. Deploy the `frontend` folder as a static React app.
-2. Set the API base URL to the deployed backend URL.
-3. Build command: `npm run build`
-4. Output directory: `dist`
-
-For production, point the frontend API client to your deployed backend instead of localhost.
-
 ## API Endpoints
 
 - `POST /start-simulation` - Start the crowd simulation
@@ -152,11 +107,6 @@ For production, point the frontend API client to your deployed backend instead o
 - Multi-event support for concerts and tournaments
 - Role-based views for organizers, security teams, and attendees
 - Mobile-first companion view
-
-## Contributors
-
-- GitHub Copilot
-- SmartStadium AI project team
 
 ## License
 
